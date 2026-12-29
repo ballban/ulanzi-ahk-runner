@@ -3,7 +3,7 @@
   "Name": "AHK Runner",
   "Description": "Toggle AutoHotkey v2 scripts with real-time process state sync on UlanziDeck.",
   "Icon": "assets/icons/plugin-icon.svg",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Category": "AHK Runner",
   "CategoryIcon": "assets/icons/category-icon.svg",
   "CodePath": "plugin/app.js",
