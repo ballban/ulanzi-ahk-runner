@@ -122,8 +122,10 @@
         <div class="uspi-item-value">
           <input class="uspi-file-info" type="text" id="scriptPath" name="scriptPath"
             placeholder="C:\Scripts\my_macro.ahk" data-localize="Script Path Placeholder" />
-          <div class="uspi-file-label" title="Browse" data-localize="Browse">
-            <img src="../../libs/assets/u_file.svg" alt="browse" onclick="showFileDialog('scriptPath', 'AutoHotkey (*.ahk)')" />
+          <div class="uspi-file-label" role="button" tabindex="0" title="Browse" data-title-localize="Browse"
+            onclick="showFileDialog('scriptPath', 'AutoHotkey (*.ahk)')"
+            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showFileDialog('scriptPath', 'AutoHotkey (*.ahk)'); }">
+            <img src="../../libs/assets/u_file.svg" alt="browse" />
           </div>
         </div>
       </div>
@@ -135,21 +137,6 @@
       </div>
       <div class="field-hint" data-localize="Arguments Hint">可选，传递给脚本的命令行参数（支持引号）。</div>
 
-      <div class="uspi-heading" data-localize="Key Display">按键文字</div>
-
-      <div class="uspi-item">
-        <div class="uspi-item-label" data-localize="Stopped Text">已停止文字</div>
-        <input class="uspi-item-value" type="text" id="stoppedText" name="stoppedText"
-          placeholder="OFF" data-localize="Stopped Text Placeholder" />
-      </div>
-
-      <div class="uspi-item">
-        <div class="uspi-item-label" data-localize="Running Text">运行中文字</div>
-        <input class="uspi-item-value" type="text" id="runningText" name="runningText"
-          placeholder="ON" data-localize="Running Text Placeholder" />
-      </div>
-      <div class="field-hint" data-localize="Display Text Hint">留空则不叠加自定义文字。</div>
-
       <div class="uspi-heading" data-localize="AutoHotkey Path">AutoHotkey 路径</div>
 
       <div class="uspi-item" type="file">
@@ -157,8 +144,10 @@
         <div class="uspi-item-value">
           <input class="uspi-file-info" type="text" id="ahkPath" name="ahkPath"
             placeholder="留空继承全局默认路径" data-localize="Override AHK Path Placeholder" />
-          <div class="uspi-file-label" title="Browse" data-localize="Browse">
-            <img src="../../libs/assets/u_file.svg" alt="browse" onclick="showFileDialog('ahkPath', 'Executable (*.exe)')" />
+          <div class="uspi-file-label" role="button" tabindex="0" title="Browse" data-title-localize="Browse"
+            onclick="showFileDialog('ahkPath', 'Executable (*.exe)')"
+            onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showFileDialog('ahkPath', 'Executable (*.exe)'); }">
+            <img src="../../libs/assets/u_file.svg" alt="browse" />
           </div>
         </div>
       </div>
@@ -169,8 +158,10 @@
       <div class="uspi-item-value">
         <input class="uspi-file-info" type="text" id="defaultAhkPath"
           placeholder="C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" />
-        <div class="uspi-file-label" title="Browse" data-localize="Browse">
-          <img src="../../libs/assets/u_file.svg" alt="browse" onclick="showFileDialog('defaultAhkPath', 'Executable (*.exe)')" />
+        <div class="uspi-file-label" role="button" tabindex="0" title="Browse" data-title-localize="Browse"
+          onclick="showFileDialog('defaultAhkPath', 'Executable (*.exe)')"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showFileDialog('defaultAhkPath', 'Executable (*.exe)'); }">
+          <img src="../../libs/assets/u_file.svg" alt="browse" />
         </div>
       </div>
     </div>

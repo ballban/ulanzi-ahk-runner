@@ -103,12 +103,10 @@ Drag **AHK Runner → AHK Script Toggle** onto a key, then configure it in the r
 | --- | --- | --- |
 | `.ahk Script Path` | Yes | Target AutoHotkey v2 script file. Paste a path or click the browse icon. |
 | `Extra Arguments` | No | Optional CLI arguments passed to the script. Single/double quotes are supported, e.g. `--mode fast "my file.txt"`. |
-| `Stopped Text` | No | Overlay label shown when the script is stopped (leave blank to hide). |
-| `Running Text` | No | Overlay label shown when the script is running (leave blank to hide). |
 | `Key Override` | No | Per-key AutoHotkey executable override. Leave blank to inherit the global default. |
 | `Global Default` | No | Saved in plugin global settings. Defaults to `C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe`. |
 
-> Tip: You can replace either state icon directly inside Ulanzi Studio. Built-in default SVG icons live at `assets/icons/state-stopped.svg` (state `0`) and `assets/icons/state-running.svg` (state `1`).
+> Tip: The plugin sends the `.ahk` script filename (without extension) via `setStateIcon` as the default key text. You can also customize the key title and replace either state icon directly inside Ulanzi Studio. Built-in default SVG icons live at `assets/icons/state-stopped.svg` (state `0`) and `assets/icons/state-running.svg` (state `1`).
 
 ---
 

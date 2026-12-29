@@ -1,3 +1,4 @@
+import path from 'path';
 import { UlanziApi, Utils } from './ulanzi-api/index.js';
 import { ProcessManager, DEFAULT_AHK_PATH } from './processManager.js';
 
@@ -11,9 +12,10 @@ const $UD = new UlanziApi();
 const settingsCache = new Map();
 let globalDefaultAhkPath = DEFAULT_AHK_PATH;
 
-function getDisplayText(settings = {}, isRunning = false) {
-  const raw = isRunning ? settings.runningText : settings.stoppedText;
-  return typeof raw === 'string' ? raw : '';
+function getDefaultTitle(settings = {}) {
+  const scriptPath = typeof settings.scriptPath === 'string' ? settings.scriptPath.trim() : '';
+  if (!scriptPath) return '';
+  return path.basename(scriptPath, path.extname(scriptPath));
 }
 
 function syncKeyVisual(context) {
@@ -21,7 +23,7 @@ function syncKeyVisual(context) {
   const settings = settingsCache.get(context) || {};
   const running = processManager.isRunning(context);
   const state = running ? STATE_RUNNING : STATE_STOPPED;
-  const text = getDisplayText(settings, running);
+  const text = getDefaultTitle(settings);
 
   $UD.setStateIcon(context, state, text);
   $UD.sendToPropertyInspector(

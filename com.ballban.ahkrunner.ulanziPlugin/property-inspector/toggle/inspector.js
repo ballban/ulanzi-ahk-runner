@@ -7,6 +7,13 @@ let defaultAhkInput = null;
 let currentFileFieldId = null;
 let isRunning = false;
 
+const origLocalizeUI = $UD.localizeUI.bind($UD);
+$UD.localizeUI = async () => {
+  await origLocalizeUI();
+  applyTitleLocalizations();
+  renderStatus(isRunning);
+};
+
 $UD.connect('com.ballban.ahkrunner.plugin.toggle');
 
 $UD.onConnected(() => {
@@ -84,12 +91,17 @@ $UD.onSendToPropertyInspector((jsonObj) => {
 });
 
 $UD.onSelectdialog((param) => {
-  if (!param || !param.path || !currentFileFieldId) return;
+  if (!param || !currentFileFieldId) return;
+  const selectedPath = typeof param.path === 'string' ? param.path : '';
+  if (!selectedPath) {
+    Utils.warn('[AHK-RUNNER] selectdialog returned no path:', JSON.stringify(param));
+    return;
+  }
 
   const input = document.getElementById(currentFileFieldId);
   if (!input) return;
 
-  input.value = param.path;
+  input.value = selectedPath;
 
   if (currentFileFieldId === 'defaultAhkPath') {
     saveGlobalSettings();
@@ -110,14 +122,21 @@ function applyActionSettings(params) {
   }
 }
 
+function applyTitleLocalizations() {
+  document.querySelectorAll('[data-title-localize]').forEach((el) => {
+    const key = el.getAttribute('data-title-localize');
+    if (key) {
+      el.title = $UD.t(key);
+    }
+  });
+}
+
 function saveActionSettings() {
   if (!form) return;
   const value = Utils.getFormValue(form);
   actionSettings = {
     scriptPath: (value.scriptPath || '').trim(),
     args: value.args || '',
-    stoppedText: value.stoppedText || '',
-    runningText: value.runningText || '',
     ahkPath: (value.ahkPath || '').trim(),
   };
   $UD.sendParamFromPlugin(actionSettings);

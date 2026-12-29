@@ -103,12 +103,10 @@ ulanzi-ahk-runner/
 | --- | --- | --- |
 | `.ahk 脚本路径` | 必填 | 要启停的目标 AutoHotkey v2 脚本文件，支持直接输入或点击右侧图标浏览。 |
 | `附加启动参数` | 可选 | 传递给脚本的命令行参数，支持单/双引号包裹带空格参数，例如 `--mode fast "my file.txt"`。 |
-| `已停止文字` | 可选 | 脚本未运行时按键上叠加的文字（留空则不叠加）。 |
-| `运行中文字` | 可选 | 脚本运行时按键上叠加的文字（留空则不叠加）。 |
 | `当前按键覆盖` | 可选 | 仅针对当前按键覆盖 AutoHotkey 可执行文件路径；留空则继承全局默认路径。 |
 | `全局默认路径` | 可选 | 通过插件全局设置保存，默认值为 `C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe`。 |
 
-> 提示：可以在 Ulanzi Studio 中直接替换按键的双态图标；内置默认 SVG 图标位于 `assets/icons/state-stopped.svg`（状态 0）与 `assets/icons/state-running.svg`（状态 1）。
+> 提示：插件会通过 `setStateIcon` 将 `.ahk` 脚本文件名（不含扩展名）作为默认按键文字发送；你也可以在 Ulanzi Studio 中自定义按键标题并直接替换双态图标。内置默认 SVG 图标位于 `assets/icons/state-stopped.svg`（状态 0）与 `assets/icons/state-running.svg`（状态 1）。
 
 ---
 

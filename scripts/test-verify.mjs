@@ -154,8 +154,6 @@ async function run() {
       param: {
         scriptPath: longScript,
         args: `"${longMarker}"`,
-        stoppedText: 'OFF',
-        runningText: 'RUN',
         ahkPath: '',
       },
     });
@@ -164,11 +162,11 @@ async function run() {
       received,
       (m) => {
         const s = parseState(m);
-        return s && s.key === 'key_0' && s.state === 0 && s.text === 'OFF';
+        return s && s.key === 'key_0' && s.state === 0 && s.text === 'long_running';
       },
       'initial stopped state for key_0'
     );
-    assert(initState, 'Initial state should be stopped with text OFF');
+    assert(initState, 'Initial state should be stopped with text long_running');
 
     received.length = 0;
     sendToPlugin({ cmd: 'run', ...k1 });
@@ -177,7 +175,7 @@ async function run() {
       received,
       (m) => {
         const s = parseState(m);
-        return s && s.key === 'key_0' && s.state === 1 && s.text === 'RUN' && s.showtext === true;
+        return s && s.key === 'key_0' && s.state === 1 && s.text === 'long_running' && s.showtext === true;
       },
       'running state for key_0'
     );
@@ -187,7 +185,7 @@ async function run() {
     assert(pidMatch, `Expected PID in marker file, got: ${markerText}`);
     const longPid = Number(pidMatch[1]);
     assert(isPidAlive(longPid), `Expected AHK process ${longPid} to be alive`);
-    console.log(`  PASS: key_0 transitioned to RUNNING (pid=${longPid}, text="RUN")`);
+    console.log(`  PASS: key_0 transitioned to RUNNING (pid=${longPid}, text="long_running")`);
 
     // Scenario 2: Click again to terminate
     console.log('Scenario 2: Click again to stop long_running.ahk...');
@@ -198,13 +196,13 @@ async function run() {
       received,
       (m) => {
         const s = parseState(m);
-        return s && s.key === 'key_0' && s.state === 0 && s.text === 'OFF';
+        return s && s.key === 'key_0' && s.state === 0 && s.text === 'long_running';
       },
       'stopped state after second click on key_0'
     );
     await wait(250);
     assert(!isPidAlive(longPid), `Expected AHK process ${longPid} to be terminated`);
-    console.log(`  PASS: key_0 terminated pid=${longPid} and returned to STOPPED (text="OFF")`);
+    console.log(`  PASS: key_0 terminated pid=${longPid} and returned to STOPPED (text="long_running")`);
 
     // Scenario 3: Auto-exit script with extra arguments
     console.log('Scenario 3: Start auto_exit.ahk with args and wait for auto recovery...');
@@ -216,14 +214,12 @@ async function run() {
       param: {
         scriptPath: autoExitScript,
         args: `500 "${exitMarker}" "hello world"`,
-        stoppedText: 'IDLE',
-        runningText: 'BUSY',
         ahkPath: '',
       },
     });
     await waitForEvent(
       received,
-      (m) => parseState(m)?.key === 'key_1' && parseState(m)?.state === 0,
+      (m) => parseState(m)?.key === 'key_1' && parseState(m)?.state === 0 && parseState(m)?.text === 'auto_exit',
       'initial stopped state for key_1'
     );
 
@@ -233,7 +229,7 @@ async function run() {
       received,
       (m) => {
         const s = parseState(m);
-        return s && s.key === 'key_1' && s.state === 1 && s.text === 'BUSY';
+        return s && s.key === 'key_1' && s.state === 1 && s.text === 'auto_exit';
       },
       'running state for key_1'
     );
@@ -249,7 +245,7 @@ async function run() {
       received,
       (m) => {
         const s = parseState(m);
-        return s && s.key === 'key_1' && s.state === 0 && s.text === 'IDLE';
+        return s && s.key === 'key_1' && s.state === 0 && s.text === 'auto_exit';
       },
       'auto-reset stopped state for key_1',
       4000
@@ -265,7 +261,7 @@ async function run() {
     sendToPlugin({
       cmd: 'add',
       ...k3,
-      param: { scriptPath: missingScript, stoppedText: 'ERR', runningText: 'RUN', ahkPath: '' },
+      param: { scriptPath: missingScript, ahkPath: '' },
     });
     sendToPlugin({ cmd: 'run', ...k3 });
     const toastMissing = await waitForEvent(
@@ -286,8 +282,16 @@ async function run() {
     sendToPlugin({
       cmd: 'paramfromapp',
       ...k3,
-      param: { scriptPath: '', stoppedText: 'ERR', runningText: 'RUN', ahkPath: '' },
+      param: { scriptPath: '', ahkPath: '' },
     });
+    await waitForEvent(
+      received,
+      (m) => {
+        const s = parseState(m);
+        return s && s.key === 'key_2' && s.state === 0 && s.text === '' && s.showtext === false;
+      },
+      'empty text when scriptPath is empty'
+    );
     sendToPlugin({ cmd: 'run', ...k3 });
     const toastEmpty = await waitForEvent(
       received,
@@ -301,7 +305,7 @@ async function run() {
     sendToPlugin({
       cmd: 'paramfromapp',
       ...k3,
-      param: { scriptPath: longScript, ahkPath: missingAhk, stoppedText: 'ERR', runningText: 'RUN' },
+      param: { scriptPath: longScript, ahkPath: missingAhk },
     });
     sendToPlugin({ cmd: 'run', ...k3 });
     const toastAhk = await waitForEvent(
@@ -319,7 +323,7 @@ async function run() {
     sendToPlugin({
       cmd: 'add',
       ...k4,
-      param: { scriptPath: longScript, args: `"${clearMarker}"`, stoppedText: 'OFF', runningText: 'ON' },
+      param: { scriptPath: longScript, args: `"${clearMarker}"` },
     });
     sendToPlugin({ cmd: 'run', ...k4 });
     const clearText = await waitForFile(clearMarker);
