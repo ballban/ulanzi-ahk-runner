@@ -106,7 +106,7 @@ ulanzi-ahk-runner/
 | `当前按键覆盖` | 可选 | 仅针对当前按键覆盖 AutoHotkey 可执行文件路径；留空则继承全局默认路径。 |
 | `全局默认路径` | 可选 | 通过插件全局设置保存，默认值为 `C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe`。 |
 
-> 提示：插件会通过 `setStateIcon` 将 `.ahk` 脚本文件名（不含扩展名）作为默认按键文字发送；你也可以在 Ulanzi Studio 中自定义按键标题并直接替换双态图标。内置默认 SVG 图标位于 `assets/icons/state-stopped.svg`（状态 0）与 `assets/icons/state-running.svg`（状态 1）。
+> 提示：插件会通过 `setStateIcon` 将 `.ahk` 脚本文件名（不含扩展名）作为默认按键文字发送；你也可以在 Ulanzi Studio 中自定义按键标题并直接替换双态图标。内置默认图标位于 `assets/icons/state-stopped.png`（状态 0）与 `assets/icons/state-running.png`（状态 1），同目录下保留了对应的 `.svg` 源文件。
 
 ---
 

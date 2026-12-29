@@ -106,7 +106,7 @@ Drag **AHK Runner → AHK Script Toggle** onto a key, then configure it in the r
 | `Key Override` | No | Per-key AutoHotkey executable override. Leave blank to inherit the global default. |
 | `Global Default` | No | Saved in plugin global settings. Defaults to `C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe`. |
 
-> Tip: The plugin sends the `.ahk` script filename (without extension) via `setStateIcon` as the default key text. You can also customize the key title and replace either state icon directly inside Ulanzi Studio. Built-in default SVG icons live at `assets/icons/state-stopped.svg` (state `0`) and `assets/icons/state-running.svg` (state `1`).
+> Tip: The plugin sends the `.ahk` script filename (without extension) via `setStateIcon` as the default key text. You can also customize the key title and replace either state icon directly inside Ulanzi Studio. Built-in default icons live at `assets/icons/state-stopped.png` (state `0`) and `assets/icons/state-running.png` (state `1`), alongside their `.svg` sources.
 
 ---
 

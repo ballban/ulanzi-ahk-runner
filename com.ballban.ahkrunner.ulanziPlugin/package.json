@@ -1,6 +1,6 @@
 {
   "name": "ulanzi-ahk-runner-plugin",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "UlanziDeck plugin to start/stop AutoHotkey v2 scripts with real-time process status sync.",
   "type": "module",
   "main": "plugin/app.js",
