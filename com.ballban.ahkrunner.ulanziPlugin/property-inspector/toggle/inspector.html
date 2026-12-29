@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover" />
+  <title>AHK Runner</title>
+  <link rel="stylesheet" href="../../libs/css/uspi.css">
+  <style>
+    :root {
+      --uspi-label-width: 112px;
+      --uspi-width: 240px;
+    }
+
+    body {
+      padding: 4px 0 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 12px 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background-color: #18191b;
+      border: 1px solid #2e3238;
+      font-size: 13px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #9ca3af;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #6b7280;
+    }
+
+    .status-badge.running {
+      color: #4ade80;
+    }
+
+    .status-badge.running .status-dot {
+      background-color: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+    }
+
+    .uspi-item {
+      margin: 10px 12px;
+    }
+
+    .uspi-item-label {
+      flex: 0 0 var(--uspi-label-width);
+      width: var(--uspi-label-width);
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    .uspi-item-value {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+    }
+
+    .uspi-item-label.required::before {
+      content: "* ";
+      color: #f87171;
+    }
+
+    .field-hint {
+      margin: -4px 12px 10px 134px;
+      font-size: 11px;
+      line-height: 15px;
+      color: #8b949e;
+    }
+
+    .uspi-file-label img {
+      width: 18px;
+      height: 18px;
+      opacity: 0.85;
+    }
+
+    .uspi-file-label img:hover {
+      opacity: 1;
+    }
+
+    .global-row {
+      display: flex;
+      align-items: center;
+      margin: 10px 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="udpi-wrapper hidden uspi-wrapper">
+    <div class="status-bar">
+      <span data-localize="Current Status">当前状态</span>
+      <span id="status-badge" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="status-text" data-localize="Stopped">已停止</span>
+      </span>
+    </div>
+
+    <form id="property-inspector" autocomplete="off">
+      <div class="uspi-heading" data-localize="Script Settings">脚本配置</div>
+
+      <div class="uspi-item" type="file">
+        <div class="uspi-item-label required" data-localize="Script Path">.ahk 脚本路径</div>
+        <div class="uspi-item-value">
+          <input class="uspi-file-info" type="text" id="scriptPath" name="scriptPath"
+            placeholder="C:\Scripts\my_macro.ahk" data-localize="Script Path Placeholder" />
+          <div class="uspi-file-label" title="Browse" data-localize="Browse">
+            <img src="../../libs/assets/u_file.svg" alt="browse" onclick="showFileDialog('scriptPath', 'AutoHotkey (*.ahk)')" />
+          </div>
+        </div>
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Arguments">附加启动参数</div>
+        <input class="uspi-item-value" type="text" id="args" name="args"
+          placeholder="--mode fast &quot;arg with space&quot;" data-localize="Arguments Placeholder" />
+      </div>
+      <div class="field-hint" data-localize="Arguments Hint">可选，传递给脚本的命令行参数（支持引号）。</div>
+
+      <div class="uspi-heading" data-localize="Key Display">按键文字</div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Stopped Text">已停止文字</div>
+        <input class="uspi-item-value" type="text" id="stoppedText" name="stoppedText"
+          placeholder="OFF" data-localize="Stopped Text Placeholder" />
+      </div>
+
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Running Text">运行中文字</div>
+        <input class="uspi-item-value" type="text" id="runningText" name="runningText"
+          placeholder="ON" data-localize="Running Text Placeholder" />
+      </div>
+      <div class="field-hint" data-localize="Display Text Hint">留空则不叠加自定义文字。</div>
+
+      <div class="uspi-heading" data-localize="AutoHotkey Path">AutoHotkey 路径</div>
+
+      <div class="uspi-item" type="file">
+        <div class="uspi-item-label" data-localize="Override AHK Path">当前按键覆盖</div>
+        <div class="uspi-item-value">
+          <input class="uspi-file-info" type="text" id="ahkPath" name="ahkPath"
+            placeholder="留空继承全局默认路径" data-localize="Override AHK Path Placeholder" />
+          <div class="uspi-file-label" title="Browse" data-localize="Browse">
+            <img src="../../libs/assets/u_file.svg" alt="browse" onclick="showFileDialog('ahkPath', 'Executable (*.exe)')" />
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="global-row" type="file">
+      <div class="uspi-item-label" data-localize="Global Default AHK">全局默认路径</div>
+      <div class="uspi-item-value">
+        <input class="uspi-file-info" type="text" id="defaultAhkPath"
+          placeholder="C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe" />
+        <div class="uspi-file-label" title="Browse" data-localize="Browse">
+          <img src="../../libs/assets/u_file.svg" alt="browse" onclick="showFileDialog('defaultAhkPath', 'Executable (*.exe)')" />
+        </div>
+      </div>
+    </div>
+    <div class="field-hint" data-localize="Global Default Hint">修改后自动对所有未单独填写覆盖路径的按键生效。</div>
+  </div>
+
+  <script src="../../libs/js/constants.js"></script>
+  <script src="../../libs/js/eventEmitter.js"></script>
+  <script src="../../libs/js/timers.js"></script>
+  <script src="../../libs/js/utils.js"></script>
+  <script src="../../libs/js/ulanziApi.js"></script>
+  <script src="./inspector.js"></script>
+</body>
+
+</html>

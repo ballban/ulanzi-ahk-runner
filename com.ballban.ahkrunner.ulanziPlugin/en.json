@@ -1,0 +1,33 @@
+{
+  "Name": "AHK Runner",
+  "Description": "Toggle AutoHotkey v2 scripts with real-time process state sync on UlanziDeck.",
+  "Actions": [
+    {
+      "Name": "AHK Script Toggle",
+      "Tooltip": "Click to launch an .ahk script, click again to stop it. Automatically resets when the script exits."
+    }
+  ],
+  "Localization": {
+    "Current Status": "Status",
+    "Stopped": "Stopped",
+    "Running": "Running",
+    "Script Settings": "Script Settings",
+    "Script Path": ".ahk Script Path",
+    "Script Path Placeholder": "C:\\Scripts\\my_macro.ahk",
+    "Arguments": "Extra Arguments",
+    "Arguments Placeholder": "--mode fast \"arg with space\"",
+    "Arguments Hint": "Optional CLI arguments passed to the script (quotes supported).",
+    "Key Display": "Key Text",
+    "Stopped Text": "Stopped Text",
+    "Stopped Text Placeholder": "OFF",
+    "Running Text": "Running Text",
+    "Running Text Placeholder": "ON",
+    "Display Text Hint": "Leave blank to hide custom overlay text.",
+    "AutoHotkey Path": "AutoHotkey Path",
+    "Override AHK Path": "Key Override",
+    "Override AHK Path Placeholder": "Blank to inherit global default",
+    "Global Default AHK": "Global Default",
+    "Global Default Hint": "Applies to all keys without a per-key override.",
+    "Browse": "Browse file"
+  }
+}

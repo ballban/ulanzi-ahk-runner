@@ -1,0 +1,45 @@
+{
+  "Author": "ballban",
+  "Name": "AHK Runner",
+  "Description": "Toggle AutoHotkey v2 scripts with real-time process state sync on UlanziDeck.",
+  "Icon": "assets/icons/plugin-icon.svg",
+  "Version": "1.0.0",
+  "Category": "AHK Runner",
+  "CategoryIcon": "assets/icons/category-icon.svg",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "UUID": "com.ballban.ahkrunner.plugin",
+  "Actions": [
+    {
+      "Name": "AHK Script Toggle",
+      "Icon": "assets/icons/action-icon.svg",
+      "PropertyInspectorPath": "property-inspector/toggle/inspector.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Stopped",
+          "Image": "assets/icons/state-stopped.svg"
+        },
+        {
+          "Name": "Running",
+          "Image": "assets/icons/state-running.svg"
+        }
+      ],
+      "Tooltip": "Start or stop an AutoHotkey v2 script with live process state synchronization.",
+      "UUID": "com.ballban.ahkrunner.plugin.toggle",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": ["Keypad"],
+      "Devices": []
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinVersion": "2.1.0"
+  }
+}
