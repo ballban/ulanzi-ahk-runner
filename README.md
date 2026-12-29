@@ -1,5 +1,7 @@
 # ulanzi-ahk-runner
 
+![AHK Runner Banner](./docs/banner.jpg)
+
 <p>
   <strong>English</strong> · <a href="./README.zh.md">简体中文</a>
 </p>
